@@ -1,0 +1,27 @@
+2026-12-18 01:55:02 | INFO  | SCHEDULER         | Scheduler heartbeat OK
+2026-12-18 02:00:01 | INFO  | DAILY_SALES_ETL   | Job started (run_id=1042)
+2026-12-18 02:00:03 | INFO  | DAILY_SALES_ETL   | Connected to source DB orders_prod
+2026-12-18 02:04:17 | INFO  | DAILY_SALES_ETL   | Extracted 182340 rows
+2026-12-18 02:09:45 | INFO  | DAILY_SALES_ETL   | Job completed in 584s (run_id=1042)
+2026-12-18 02:15:00 | INFO  | INVENTORY_SYNC    | Job started (run_id=2207)
+2026-12-18 02:15:31 | WARN  | INVENTORY_SYNC    | API response slow: 4200ms from /v1/stock
+2026-12-18 02:16:02 | ERROR | INVENTORY_SYNC    | HTTP 503 Service Unavailable from /v1/stock
+2026-12-18 02:16:32 | INFO  | INVENTORY_SYNC    | Retry 1 of 3 after 30s
+2026-12-18 02:17:04 | ERROR | INVENTORY_SYNC    | HTTP 503 Service Unavailable from /v1/stock
+2026-12-18 02:17:34 | INFO  | INVENTORY_SYNC    | Retry 2 of 3 after 30s
+2026-12-18 02:18:05 | INFO  | INVENTORY_SYNC    | Job completed in 185s (run_id=2207)
+2026-12-18 02:30:00 | INFO  | CUSTOMER_FEED_S3  | Job started (run_id=3318)
+2026-12-18 02:30:04 | ERROR | CUSTOMER_FEED_S3  | AccessDenied: s3:PutObject on bucket cust-feed-landing
+
+2026-12-18 02:30:05 | ERROR | CUSTOMER_FEED_S3  | Job FAILED with exit code 1 (run_id=3318)
+2026-12-18 02:45:00 | INFO  | MQ_ORDER_BRIDGE   | Job started (run_id=4410)
+2026-12-18 02:45:09 | WARN  | MQ_ORDER_BRIDGE   | Queue ORDERS.IN depth 8500 exceeds threshold 5000
+2026-12-18 02:52:41 | WARN  | MQ_ORDER_BRIDGE   | Queue ORDERS.IN depth 9100 exceeds threshold 5000
+2026-12-18 03:00:00 | ERROR | MQ_ORDER_BRIDGE   | SLA breach: job not complete by 03:00 deadline
+2026-12-18 03:00:12 | INFO  | SCHEDULER         | Alert sent to on-call (ticket INC-55821)
+this line was cut off by a log rotation glitch
+2026-12-18 03:05:44 | INFO  | MQ_ORDER_BRIDGE   | Job completed in 1244s (run_id=4410)
+2026-12-18 03:10:00 | INFO  | FX_RATES_LOAD     | Job started (run_id=5120)
+2026-12-18 03:10:02 | ERROR | FX_RATES_LOAD     | Timeout after 30000ms calling SOAP endpoint RateService
+2026-12-18 03:10:03 | ERROR | FX_RATES_LOAD     | Job FAILED with exit code 2 (run_id=5120)
+2026-12-18 03:15:00 | INFO  | SCHEDULER         | Scheduler heartbeat OK
