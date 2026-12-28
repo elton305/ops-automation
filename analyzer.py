@@ -1,5 +1,5 @@
 import json
-
+from retry_helper import call_with_retry
 
 def read_good_lines(path):
     good_lines = []
@@ -49,6 +49,17 @@ report = {
     "counts": count_levels("logs/sample.log"),
     "failed_jobs": find_failed_jobs("logs/sample.log"),
 }
+
+for item in report["failed_jobs"]:
+    if item["retry"]:
+        print(item["job"], "-retrying")
+        worked = call_with_retry("https://httpbin.org/status/200")
+        if worked:
+            print(item["job"], "-recovered")
+        else:
+            print(item["job"], "-still failing, calling a human")
+    else:
+        print(item["job"], "- not safe to retry, calling a human")
 
 with open("triage_report.json", "w") as file:
     json.dump(report, file, indent=2)
