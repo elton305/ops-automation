@@ -4,3 +4,5 @@ retry_test.py
 report.json
 triage_report.json
 logs/small.log
+api_test.py
+ticket_test.py
