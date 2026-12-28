@@ -1,3 +1,6 @@
+import json
+
+
 def read_good_lines(path):
     good_lines = []
     with open(path) as file:
@@ -19,9 +22,8 @@ def find_failed_jobs(path):
         job = parts[2].strip()
         message = parts[3].strip()
         if "Job FAILED" in message:
-            failed_jobs.append(job)
             retry = should_retry(previous_message)
-            print(job, retry)
+            failed_jobs.append({"job": job, "retry": retry})
         previous_message = message
     return failed_jobs
 
@@ -34,6 +36,7 @@ def should_retry(message):
         return True
     return False
 
+
 def count_levels(path):
     counts = {"INFO": 0, "WARN": 0, "ERROR": 0}
     for parts in read_good_lines(path):
@@ -42,7 +45,11 @@ def count_levels(path):
     return counts
 
 
-result = count_levels("logs/sample.log")
-print(result)
-failed = find_failed_jobs("logs/sample.log")
-print(failed)
+report = {
+    "counts": count_levels("logs/sample.log"),
+    "failed_jobs": find_failed_jobs("logs/sample.log"),
+}
+
+with open("triage_report.json", "w") as file:
+    json.dump(report, file, indent=2)
+print("Report saved to triage_report.json")

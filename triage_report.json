@@ -1,0 +1,17 @@
+{
+  "counts": {
+    "INFO": 15,
+    "WARN": 3,
+    "ERROR": 7
+  },
+  "failed_jobs": [
+    {
+      "job": "CUSTOMER_FEED_S3",
+      "retry": false
+    },
+    {
+      "job": "FX_RATES_LOAD",
+      "retry": true
+    }
+  ]
+}
