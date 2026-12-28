@@ -1,5 +1,5 @@
-def find_failed_jobs(path):
-    failed_jobs = []
+def read_good_lines(path):
+    good_lines = []
     with open(path) as file:
         for line in file:
             line = line.strip()
@@ -8,11 +8,22 @@ def find_failed_jobs(path):
             parts = line.split("|")
             if len(parts) != 4:
                 continue
-            job = parts[2].strip()
-            message = parts[3].strip()
-            if "Job FAILED" in message:
-                failed_jobs.append(job)
-        return failed_jobs
+            good_lines.append(parts)
+    return good_lines
+
+
+def find_failed_jobs(path):
+    failed_jobs = []
+    previous_message = ""
+    for parts in read_good_lines(path):
+        job = parts[2].strip()
+        message = parts[3].strip()
+        if "Job FAILED" in message:
+            failed_jobs.append(job)
+            retry = should_retry(previous_message)
+            print(job, retry)
+        previous_message = message
+    return failed_jobs
 
 
 def should_retry(message):
@@ -25,17 +36,10 @@ def should_retry(message):
 
 def count_levels(path):
     counts = {"INFO": 0, "WARN": 0, "ERROR": 0}
-    with open(path) as file:
-        for line in file:
-            line = line.strip()
-            if line == "":
-                continue
-            parts = line.split("|")
-            if len(parts) != 4:
-                continue
-            level = parts[1].strip()
-            counts[level] = counts.get(level, 0) + 1
-        return counts
+    for parts in read_good_lines(path):
+        level = parts[1].strip()
+        counts[level] = counts.get(level, 0) + 1
+    return counts
 
 
 result = count_levels("logs/sample.log")
