@@ -10,7 +10,10 @@ for attempt in range(1,4):
     if response.status_code == 200:
         success = True
         break
-    time.sleep(2)
+    if attempt < 3:
+        wait = 2 ** (attempt -1)
+        print ("Waiting", wait, "seconds")
+        time.sleep(wait)
 
 if success:
     print("It worked, no human needed")
