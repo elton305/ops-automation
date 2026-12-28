@@ -1,4 +1,0 @@
-2026-12-18 02:18:05 | INFO  | INVENTORY_SYNC    | Job completed in 185s (run_id=2207)
-2026-12-18 02:30:00 | INFO  | CUSTOMER_FEED_S3  | Job started (run_id=3318)
-2026-12-18 02:30:04 | ERROR | CUSTOMER_FEED_S3  | AccessDenied: s3:PutObject on bucket cust-feed-landing
-2026-12-18 04:00:00 | DEBUG | TEST_JOB | hello
