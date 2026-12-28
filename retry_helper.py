@@ -14,3 +14,11 @@ def call_with_retry(url):
             print ("Waiting", wait, "seconds")
             time.sleep(wait)
     return success
+
+def should_retry(message):
+    message = message.lower()
+    if "503" in message:
+        return True
+    if "timeout" in message:
+        return True
+    return False

@@ -1,5 +1,5 @@
 import json
-from retry_helper import call_with_retry
+from retry_helper import call_with_retry, should_retry
 
 def read_good_lines(path):
     good_lines = []
@@ -26,15 +26,6 @@ def find_failed_jobs(path):
             failed_jobs.append({"job": job, "retry": retry})
         previous_message = message
     return failed_jobs
-
-
-def should_retry(message):
-    message = message.lower()
-    if "503" in message:
-        return True
-    if "timeout" in message:
-        return True
-    return False
 
 
 def count_levels(path):
