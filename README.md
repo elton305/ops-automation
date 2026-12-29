@@ -42,3 +42,4 @@ python analyzer.py
 ## What's next
 
 Using an AI model to judge errors the rules don't recognise.
+The tickets this agent raises can be sent to [hello-mule](https://github.com/elton305/hello-mule), a small MuleSoft app that receives and routes them.
